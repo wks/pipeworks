@@ -1,26 +1,6 @@
 -- Crafting recipes for pipes
 local materials = xcompat.materials
-
-local material_sheet
-local material_gear
-if core.get_modpath("basic_materials") then
-	-- Prefer basic_materials.
-	material_sheet = "basic_materials:plastic_sheet"
-	material_gear = "basic_materials:gear_steel"
-else
-	-- Use alternative materials.
-	-- We use Glass Pane instead of plastic sheet.
-	if core.get_modpath("xpanes") then
-		material_sheet = "xpanes:pane_flat"
-	elseif core.get_modpath("mcl_panes") then
-		material_sheet = "mcl_panes:pane_natural_flat"
-	else
-		-- For unknown games, we just use Glass from xcompat.
-		material_sheet = materials.glass
-	end
-	-- Use diamond as alternative grinding component.
-	material_gear = materials.diamond
-end
+local bm_compat = pipeworks.bm_compat
 
 core.register_craft( {
 	output = "pipeworks:pipe_1_empty 12",
@@ -113,18 +93,18 @@ core.register_craft( {
 core.register_craft( {
 	output = "pipeworks:filter 2",
 	recipe = {
-			{ materials.steel_ingot, materials.steel_ingot, material_sheet },
-			{ "group:stick", materials.mese_crystal, material_sheet },
-			{ materials.steel_ingot, materials.steel_ingot, material_sheet }
+			{ materials.steel_ingot, materials.steel_ingot, bm_compat.sheet },
+			{ "group:stick", materials.mese_crystal, bm_compat.sheet },
+			{ materials.steel_ingot, materials.steel_ingot, bm_compat.sheet }
 	},
 })
 
 core.register_craft( {
 	output = "pipeworks:mese_filter 2",
 	recipe = {
-			{ materials.steel_ingot, materials.steel_ingot, material_sheet },
-			{ "group:stick", materials.mese, material_sheet },
-			{ materials.steel_ingot, materials.steel_ingot, material_sheet }
+			{ materials.steel_ingot, materials.steel_ingot, bm_compat.sheet },
+			{ "group:stick", materials.mese, bm_compat.sheet },
+			{ materials.steel_ingot, materials.steel_ingot, bm_compat.sheet }
 	},
 })
 
@@ -132,9 +112,9 @@ if core.get_modpath("digilines") then
 	core.register_craft( {
 		output = "pipeworks:digiline_filter 2",
 		recipe = {
-			{ materials.steel_ingot, materials.steel_ingot, material_sheet },
-			{ "group:stick", "digilines:wire_std_00000000", material_sheet },
-			{ materials.steel_ingot, materials.steel_ingot, material_sheet }
+			{ materials.steel_ingot, materials.steel_ingot, bm_compat.sheet },
+			{ "group:stick", "digilines:wire_std_00000000", bm_compat.sheet },
+			{ materials.steel_ingot, materials.steel_ingot, bm_compat.sheet }
 		},
 	})
 end
@@ -145,7 +125,7 @@ core.register_craft( {
 	output = "pipeworks:autocrafter 2",
 	recipe = {
 			{ materials.steel_ingot, materials.mese_crystal, materials.steel_ingot },
-			{ material_sheet, materials.steel_ingot, material_sheet },
+			{ bm_compat.sheet, materials.steel_ingot, bm_compat.sheet },
 			{ materials.steel_ingot, materials.mese_crystal, materials.steel_ingot }
 	},
 })
@@ -162,7 +142,7 @@ core.register_craft( {
 core.register_craft({
 	output = "pipeworks:trashcan",
 	recipe = {
-		{ material_sheet, material_sheet, material_sheet },
+		{ bm_compat.sheet, bm_compat.sheet, bm_compat.sheet },
 		{ materials.steel_ingot, "", materials.steel_ingot },
 		{ materials.steel_ingot, materials.steel_ingot, materials.steel_ingot },
 	},
@@ -171,9 +151,9 @@ core.register_craft({
 core.register_craft( {
 	output = "pipeworks:teleport_tube_1 2",
 	recipe = {
-			{ material_sheet, material_sheet, material_sheet },
+			{ bm_compat.sheet, bm_compat.sheet, bm_compat.sheet },
 			{ materials.desert_stone, materials.mese, materials.desert_stone },
-			{ material_sheet, material_sheet, material_sheet }
+			{ bm_compat.sheet, bm_compat.sheet, bm_compat.sheet }
 	},
 })
 
@@ -181,9 +161,9 @@ if pipeworks.enable_priority_tube then
 	core.register_craft( {
 		output = "pipeworks:priority_tube_1 6",
 		recipe = {
-			{ material_sheet, material_sheet, material_sheet },
+			{ bm_compat.sheet, bm_compat.sheet, bm_compat.sheet },
 			{ materials.gold_ingot, "", materials.gold_ingot },
-			{ material_sheet, material_sheet, material_sheet }
+			{ bm_compat.sheet, bm_compat.sheet, bm_compat.sheet }
 		},
 	})
 end
@@ -192,9 +172,9 @@ if pipeworks.enable_accelerator_tube then
 	core.register_craft( {
 		output = "pipeworks:accelerator_tube_1 2",
 		recipe = {
-			{ material_sheet, material_sheet, material_sheet },
+			{ bm_compat.sheet, bm_compat.sheet, bm_compat.sheet },
 			{ materials.mese_crystal_fragment, materials.steel_ingot, materials.mese_crystal_fragment },
-			{ material_sheet, material_sheet, material_sheet }
+			{ bm_compat.sheet, bm_compat.sheet, bm_compat.sheet }
 		},
 	})
 end
@@ -214,9 +194,9 @@ if pipeworks.enable_one_way_tube then
 	core.register_craft({
 		output = "pipeworks:one_way_tube 2",
 		recipe = {
-			{ material_sheet, material_sheet, material_sheet },
-			{ "group:stick", materials.mese_crystal, material_sheet },
-			{ material_sheet, material_sheet, material_sheet }
+			{ bm_compat.sheet, bm_compat.sheet, bm_compat.sheet },
+			{ "group:stick", materials.mese_crystal, bm_compat.sheet },
+			{ bm_compat.sheet, bm_compat.sheet, bm_compat.sheet }
 		},
 	})
 end
@@ -225,9 +205,9 @@ if pipeworks.enable_mese_tube then
 	core.register_craft( {
 		output = "pipeworks:mese_tube_000000 2",
 		recipe = {
-			{ material_sheet, material_sheet, material_sheet },
+			{ bm_compat.sheet, bm_compat.sheet, bm_compat.sheet },
 			{ "", materials.mese_crystal, "" },
-			{ material_sheet, material_sheet, material_sheet }
+			{ bm_compat.sheet, bm_compat.sheet, bm_compat.sheet }
 		},
 	})
 
@@ -248,9 +228,9 @@ if pipeworks.enable_item_tags and pipeworks.enable_tag_tube then
 	core.register_craft( {
 		output = "pipeworks:tag_tube_000000 2",
 		recipe = {
-			{ material_sheet, material_sheet, material_sheet },
+			{ bm_compat.sheet, bm_compat.sheet, bm_compat.sheet },
 			{ materials.book, materials.mese_crystal, materials.book },
-			{ material_sheet, material_sheet, material_sheet }
+			{ bm_compat.sheet, bm_compat.sheet, bm_compat.sheet }
 		},
 	})
 
@@ -268,9 +248,9 @@ if pipeworks.enable_sand_tube then
 	core.register_craft( {
 		output = "pipeworks:sand_tube_1 2",
 		recipe = {
-			{material_sheet, material_sheet, material_sheet},
+			{bm_compat.sheet, bm_compat.sheet, bm_compat.sheet},
 			{"group:sand",                 "group:sand",                 "group:sand"},
-			{material_sheet, material_sheet, material_sheet}
+			{bm_compat.sheet, bm_compat.sheet, bm_compat.sheet}
 		},
 	})
 
@@ -286,9 +266,9 @@ if pipeworks.enable_mese_sand_tube then
 	core.register_craft( {
 		output = "pipeworks:mese_sand_tube_1 2",
 		recipe = {
-			{material_sheet, material_sheet, material_sheet },
+			{bm_compat.sheet, bm_compat.sheet, bm_compat.sheet },
 			{"group:sand",				 materials.mese_crystal,	   "group:sand" },
-			{material_sheet, material_sheet, material_sheet }
+			{bm_compat.sheet, bm_compat.sheet, bm_compat.sheet }
 		},
 	})
 
@@ -331,7 +311,7 @@ if pipeworks.enable_node_breaker then
 	core.register_craft({
 		output = "pipeworks:nodebreaker_off",
 		recipe = {
-			{ material_gear, material_gear,   material_gear	},
+			{ bm_compat.gear, bm_compat.gear,   bm_compat.gear	},
 			{ materials.stone, "mesecons:piston",   materials.stone },
 			{ "group:wood",	"mesecons:mesecon",  "group:wood" },
 		}

@@ -20,6 +20,8 @@ pipeworks = {
 	}
 }
 
+dofile(pipeworks.modpath.."/compat-basic_materials.lua")
+
 dofile(pipeworks.modpath.."/default_settings.lua")
 -- Read the external config file if it exists.
 local worldsettingspath = pipeworks.worldpath.."/pipeworks_settings.txt"

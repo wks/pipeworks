@@ -1,12 +1,15 @@
 local S = core.get_translator("pipeworks")
+
+local bm_compat = pipeworks.bm_compat
+
 -- the default tube and default textures
 pipeworks.register_tube("pipeworks:tube", S("Pneumatic tube segment"))
 core.register_craft( {
 	output = "pipeworks:tube_1 6",
 	recipe = {
-	        { "basic_materials:plastic_sheet", "basic_materials:plastic_sheet", "basic_materials:plastic_sheet" },
+	        { bm_compat.sheet, bm_compat.sheet, bm_compat.sheet },
 	        { "", "", "" },
-	        { "basic_materials:plastic_sheet", "basic_materials:plastic_sheet", "basic_materials:plastic_sheet" }
+	        { bm_compat.sheet, bm_compat.sheet, bm_compat.sheet }
 	},
 })
 
